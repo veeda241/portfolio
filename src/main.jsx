@@ -6,6 +6,9 @@ import BlurText from './BlurText'
 import '@fontsource/poppins/latin-500.css'
 import '@fontsource/poppins/latin-700.css'
 import './orbit.css'
+import DarkVeil from './DarkVeil'
+import ShapeGrid from './ShapeGrid'
+import './studio.css'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const $=s=>document.querySelector(s)
 const intro=createRoot($('#intro'))
@@ -19,6 +22,11 @@ function replay(){intro.render(<Boot key={++count}/>)}
 replay()
 const header=$('header'),main=$('main'),nav=$('nav'),footer=$('footer')
 const socials=[...nav.querySelectorAll('a')]
+try{document.documentElement.dataset.mode=localStorage.getItem('portfolio-mode')||'dark'}catch{}
+function Theme(){
+ const [light,set]=useState(document.documentElement.dataset.mode==='light')
+ return <button className="theme" aria-label={light?'Switch to dark mode':'Switch to light mode'} onClick={()=>{const mode=light?'dark':'light';document.documentElement.dataset.mode=mode;try{localStorage.setItem('portfolio-mode',mode)}catch{}set(!light);layers();draw()}}>{light?'☾':'☀'}</button>
+}
 const names=['Home','About','Skills','Experience','Education','Community','Certifications','Projects','Contact']
 const blocks=names.map((name,i)=>{
  const el=document.createElement('div')
@@ -41,39 +49,81 @@ projects.append($('section'));contact.append(footer);footer.append(socials[1].cl
 main.remove()
 function Menu(){
  const [active,set]=useState('home'),[open,toggle]=useState(false)
- useEffect(()=>{const check=()=>set(blocks.filter(b=>b.getBoundingClientRect().top<=innerHeight*.4).at(-1)?.id||'home');check();addEventListener('scroll',check)},[])
- return <><a href="#home" onClick={()=>toggle(false)}><b>V</b> Vyas S</a><button aria-expanded={open} onClick={()=>toggle(!open)}>☰ Menu</button><div className={open?'open':''}>{names.map((n,i)=><a key={n} href={'#'+blocks[i].id} aria-current={active===blocks[i].id?'location':undefined} onClick={()=>toggle(false)}>{n}</a>)}</div></>
+ useEffect(()=>{const check=()=>set(order.filter(b=>b.getBoundingClientRect().top<=innerHeight*.4).at(-1)?.id||'home');check();addEventListener('scroll',check)},[])
+ return <><a href="#home" onClick={()=>toggle(false)}><b>V</b> Vyas S.</a><button aria-expanded={open} onClick={()=>toggle(!open)}>☰ Menu</button><div className={open?'open':''}>{[0,7,2,3,1,8].map(i=><a key={i} href={'#'+blocks[i].id} aria-current={active===blocks[i].id?'location':undefined} onClick={()=>toggle(false)}>{names[i]}</a>)}</div><Theme/></>
 }
-createRoot(nav).render(<Menu/>)
+
 const data=[['ML','Machine learning','PyTorch, TensorFlow, Keras, CatBoost, scikit-learn'],['AI','Language models','Hugging Face, LangChain, LlamaIndex, Gemini'],['Py','Programming','Python, SQL, TypeScript, JavaScript'],['CV','Computer vision','YOLOv8, MediaPipe, Vision Transformers'],['DB','Retrieval','FAISS, ChromaDB, Pinecone, MongoDB Vector Search'],['API','Deployment','FastAPI, Flask, Node.js, Docker, GitHub Actions'],['F1','Evaluation','Grouped cross-validation, macro-F1, RMSE, MAE']]
 function Skills(){
  const [i,set]=useState(0)
  return <><div className="hex">{[0,2,5].map((a,r)=><div key={a}>{data.slice(a,a+(r===1?3:2)).map(([label,title],j)=><button key={label} title={title} aria-pressed={i===a+j} onClick={()=>set(a+j)}>{label}</button>)}</div>)}</div><div aria-live="polite"><h3>{data[i][1]}</h3><p>{data[i][2]}</p></div></>
 }
 const holder=document.createElement('div');skills.append(holder);createRoot(holder).render(<Skills/>)
-const canvas=$('canvas'),ctx=canvas.getContext('2d')
+
+home.insertAdjacentElement('afterend',projects)
+const order=[home,projects,skills,experience,about,edu,community,cert,contact]
+order.forEach(el=>document.body.append(el));createRoot(nav).render(<Menu/>)
+const lead=home.querySelector('div')
+lead.className='lead'
+lead.querySelector('h1').innerHTML='I’m Vyas<span>.</span>'
+lead.querySelector('p').innerHTML='<strong>AI engineer &amp; ML researcher</strong><br>I build systems that read emotion across voice, text and video, and help people make decisions with data.'
+lead.insertAdjacentHTML('beforeend','<div class="cta"><a href="#projects">Explore work ↓</a><a href="https://github.com/veeda241">GitHub ↗</a></div>')
+home.insertAdjacentHTML('beforeend','<div class="portrait"><div><img src="./vyas.jpg" alt="Vyas Senthilkumar"></div><span>Chennai, India</span></div><div class="status">Open to research internships</div>')
+about.querySelector('figure').remove()
+projects.querySelector('h2').textContent='Selected work'
+skills.querySelector('h2').textContent='Technical skills'
+contact.querySelector('h2').textContent='Let’s talk.'
+const art=[
+ '<path d="M83 93 H269 Q300 93 319 59 C344 12 401 22 393 62 L374 128 Q366 154 331 154 H210 Q185 154 164 132 L130 108 L79 136 Q42 144 46 117 Q47 93 83 93Z" stroke-width="12"/><path d="M83 93 H269 Q300 93 319 59 C344 12 401 22 393 62 L374 128 Q366 154 331 154 H210 Q185 154 164 132 L130 108 L79 136 Q42 144 46 117 Q47 93 83 93Z" stroke="#121b35" stroke-width="2" stroke-dasharray="6 5"/>',
+ Array.from({length:67},(_,i)=>{let h=5+Math.abs(Math.sin(i*.28)*Math.sin(i*1.7))*67;return '<path stroke-width="3" d="M'+(32+i*5.7)+' '+(90-h)+'v'+2*h+'"/>'}).join(''),
+ Array.from({length:30},(_,i)=>'<ellipse cx="220" cy="90" rx="124" ry="43" transform="rotate('+(i*6-87)+' 220 90) scale(1 .75)" />'.replace('scale(1 .75)','')).join(''),
+ '<path d="M140 59V20H180M260 20H300V59M140 121V160H180M260 160H300V121M112 90H328" stroke-width="3"/><circle cx="220" cy="90" r="46"/><circle cx="220" cy="90" r="19"/><path d="M149 90Q220 8 291 90Q220 172 149 90Z"/>'
+]
+projects.querySelectorAll('article').forEach((card,i)=>{
+ card.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 440 180" fill="none" stroke="currentColor">'+art[i]+'</svg>')
+ const extra=card.querySelector('p+p')
+ if(extra){const details=document.createElement('details');details.innerHTML='<summary>Model results</summary>';details.append(extra);card.querySelector('p').after(details)}
+})
+const canvas=home.querySelector('canvas'),ctx=canvas.getContext('2d')
 let x=.65,y=.58,tx=x,ty=y,t=0,playing=!reduced,last=0,visible=true
+const layer=document.createElement('div')
+layer.className='layers';home.prepend(layer)
+const backdrop=createRoot(layer)
+function layers(){
+ const light=document.documentElement.dataset.mode==='light'
+ backdrop.render(<>
+ <DarkVeil color="#6543ff" paused={!playing} speed={.62} flow={1.2} mouseInteraction={playing} lightMode={light} intro={!reduced} brightness={1.4} quality={.45} />
+ <ShapeGrid opacity={.23} shape="square" direction="diagonal" cellSize={48} lineColor={light?'#4754a4':'#abc2ff'} hoverColor="#ffffff" hoverFillColor="#a5b7ff" fillOpacity={.22} speed={.18} paused={!playing} intro={!reduced} fade={.2}/>
+ </>)
+}
+layers()
 function draw(){
  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2)
  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=w*d;canvas.height=h*d}
  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
- for(let i=0;i<130;i++){
-  const z=(i*.618034+t*.095)%1,a=i*2.4
-  const dx=Math.cos(a)*w,dy=Math.sin(a)*h
-  ctx.beginPath()
-  ctx.moveTo(w*.5+dx*z*z,h*.5+dy*z*z)
-  ctx.lineTo(w*.5+dx*z*z*1.012,h*.5+dy*z*z*1.012)
-  ctx.strokeStyle='rgba(190,225,255,'+(.12+z*.72)+')'
-  ctx.lineWidth=.5+z*1.6
-  ctx.stroke()
- }
- ctx.translate(w*x,h*y);ctx.rotate(-.23+.2*Math.sin(t*.4));ctx.scale(1,.48+.13*Math.cos(t*.5))
- for(let i=0;i<54;i++){
- const r=(.035+i*.018)*Math.min(w*.65,h*1.16),a=i*2.39+t*(i%2?1:-1)*(.35+1.3/(i+1))
- ctx.beginPath();ctx.arc(0,0,r,a,a+1.4+1.6*Math.sin(i*14)**2)
- ctx.lineWidth=(1+12*(1-i/54)**3)*Math.min(1,w/780)
- ctx.strokeStyle='hsla('+((i*43+t*19)%360)+',96%,59%,'+(1-i/62)+')';ctx.stroke()
- }
+ const light=document.documentElement.dataset.mode==='light'
+ const cx=w*(.74+.04*Math.sin(t*.67)+.09*(x-.5)),cy=h*(.48+.08*Math.cos(t*.53)+.12*(y-.5))
+ const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,w*.56)
+ glow.addColorStop(0,light?'#91acff99':'#404de69e');glow.addColorStop(1,'#5265ff00')
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h)
+const positions=w<850?[[.11,.24],[.88,.11],[.78,.85]]:[[.48,.23],[.56,.68],[.94,.39],[.07,.84]]
+ positions.forEach(([u,v],k)=>{
+ const a=t*.39+k*1.8,b=.8*Math.sin(t*.46+k),size=Math.min(w*.068,61)
+ const nodes=Array.from({length:6},(_,j)=>{
+ const angle=j*Math.PI/3+a,depth=Math.sin(angle)*Math.sin(b)
+ return [u*w+Math.cos(angle)*size+Math.sin(t*.52+k)*22+(x-.5)*30,v*h+Math.sin(angle)*size*Math.cos(b)+Math.cos(t*.6+k)*27+(y-.5)*26,depth]
+ })
+ ctx.strokeStyle=light?'#526da6aa':'#b2ceffd6';ctx.lineWidth=1.6
+ nodes.forEach(([px,py,z],j)=>{
+ const [nx,ny]=nodes[(j+1)%6];ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(nx,ny);ctx.stroke()
+ })
+ nodes.forEach(([px,py,z],j)=>{
+ const r=(j%3===0?9:5)*(1+.32*z)
+ const shade=ctx.createRadialGradient(px-r*.35,py-r*.4,0,px,py,r)
+ shade.addColorStop(0,'#fff');shade.addColorStop(.4,j%3?'#a7baff':'#64eee5');shade.addColorStop(1,'#384594')
+ ctx.fillStyle=shade;ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fill()
+ })
+ })
 }
 function tick(now){
  if(!playing||!visible)return
@@ -84,9 +134,10 @@ home.onpointermove=e=>{const r=home.getBoundingClientRect();tx=(e.clientX-r.left
 home.onpointerleave=()=>{tx=.65;ty=.58}
 const pause=$('#pause')
 function label(){pause.textContent=playing?'Ⅱ Pause motion':'▷ Play motion'}
-pause.onclick=()=>{playing=!playing;label();if(playing)requestAnimationFrame(tick)}
+pause.onclick=()=>{playing=!playing;layers();label();if(playing)requestAnimationFrame(tick)}
 new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(!was&&visible)requestAnimationFrame(tick)}).observe(home)
 addEventListener('resize',draw);label();draw();requestAnimationFrame(tick)
+if(location.hash==='#about')about.scrollIntoView();
 if(blocks.some(b=>'#'+b.id===location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
 
 if(!reduced){
