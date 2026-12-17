@@ -1,5 +1,7 @@
 import {createRoot} from 'react-dom/client'
 import {useState,useEffect} from 'react'
+import SplitText from './components/SplitText'
+import {createPortal} from 'react-dom'
 import BlurText from './BlurText'
 import '@fontsource/poppins/latin-500.css'
 import '@fontsource/poppins/latin-700.css'
@@ -10,7 +12,7 @@ const intro=createRoot($('#intro'))
 function Boot(){
  const [show,set]=useState(true)
  useEffect(()=>{const timer=setTimeout(()=>set(false),3000);return ()=>clearTimeout(timer)},[])
- return show?<div className="boot"><small> SYSTEM INITIATION </small>{reduced?<div className="nova">NOVA</div>:<BlurText className="nova" text="NOVA" animateBy="letters" delay={110}/>}<div className="track"/><small>Initializing portfolio…</small><button autoFocus onClick={()=>set(false)}>Skip intro →</button></div>:null
+ return show?<div className="boot"><small> SYSTEM INITIATION </small>{reduced?<div className="nova">NOVA</div>:<BlurText className="nova" text="NOVA" animateBy="letters" delay={110}/>}<div className="track"/><small>Initializing portfolio…</small><button autoFocus onClick={()=>set(false)}>Skip intro →</button></div>:createPortal(reduced?"Hello, you!":<SplitText text="Hello, you!" delay={100} duration={0.6} tag="span" trigger="load"/>,document.getElementById("welcome"))
 }
 let count=0
 function replay(){intro.render(<Boot key={++count}/>)}
@@ -26,7 +28,7 @@ const blocks=names.map((name,i)=>{
  return el
 })
 const [home,about,skills,experience,edu,community,cert,projects,contact]=blocks
-home.innerHTML='<canvas aria-hidden="true"></canvas><div><h1>Vyas S</h1><p>AI Engineer | Machine Learning Research | Multimodal AI</p></div><button id="pause">Ⅱ Pause motion</button><button id="replay">↻ Replay intro</button>'
+home.innerHTML='<canvas aria-hidden="true"></canvas><div><div id="welcome"></div><h1>Vyas S</h1><p>AI Engineer | Machine Learning Research | Multimodal AI</p></div><button id="pause">Ⅱ Pause motion</button><button id="replay">↻ Replay intro</button>'
 $('#replay').onclick=replay
 about.append(header)
 $('header small').remove()
@@ -55,6 +57,16 @@ function draw(){
  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2)
  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=w*d;canvas.height=h*d}
  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
+ for(let i=0;i<130;i++){
+  const z=(i*.618034+t*.095)%1,a=i*2.4
+  const dx=Math.cos(a)*w,dy=Math.sin(a)*h
+  ctx.beginPath()
+  ctx.moveTo(w*.5+dx*z*z,h*.5+dy*z*z)
+  ctx.lineTo(w*.5+dx*z*z*1.012,h*.5+dy*z*z*1.012)
+  ctx.strokeStyle='rgba(190,225,255,'+(.12+z*.72)+')'
+  ctx.lineWidth=.5+z*1.6
+  ctx.stroke()
+ }
  ctx.translate(w*x,h*y);ctx.rotate(-.23+.2*Math.sin(t*.4));ctx.scale(1,.48+.13*Math.cos(t*.5))
  for(let i=0;i<54;i++){
  const r=(.035+i*.018)*Math.min(w*.65,h*1.16),a=i*2.39+t*(i%2?1:-1)*(.35+1.3/(i+1))
@@ -76,3 +88,12 @@ pause.onclick=()=>{playing=!playing;label();if(playing)requestAnimationFrame(tic
 new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(!was&&visible)requestAnimationFrame(tick)}).observe(home)
 addEventListener('resize',draw);label();draw();requestAnimationFrame(tick)
 if(blocks.some(b=>'#'+b.id===location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
+
+if(!reduced){
+ const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+  if(!isIntersecting)return
+  reveal.unobserve(target)
+  if(playing)target.animate([{opacity:.25,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:540,easing:'ease-out'})
+ }))
+ document.querySelectorAll('.panel h2,article,aside').forEach(el=>reveal.observe(el))
+}
