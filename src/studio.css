@@ -82,3 +82,5 @@ nav button:hover,#home button:hover{background:var(--solid)!important;color:var(
 #home .lead{grid-column:1}
 @media(max-width:850px){#home .portrait{position:relative;width:min(95vw,430px);height:265px;margin:-44px 0 -26px;mask-image:linear-gradient(to right,transparent,#000 27%,#000 73%,transparent),linear-gradient(#000 64%,transparent);mask-composite:intersect}#home .portrait img{object-position:50% 31%;transform:none}}
 .portrait div{mask-image:linear-gradient(90deg,transparent 1%,black 28%,black 66%,transparent 97%)}
+
+#home #name,#home #name *{text-shadow:none}#name .gradient-text__content{padding:0 .09em .09em 0;margin:0 -.09em -.09em 0} #home .gradient-text{vertical-align:top}

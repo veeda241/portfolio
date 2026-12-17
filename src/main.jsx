@@ -6,6 +6,7 @@ import BlurText from './BlurText'
 import '@fontsource/poppins/latin-500.css'
 import '@fontsource/poppins/latin-700.css'
 import './orbit.css'
+import GradientText from './GradientText'
 import DarkVeil from './DarkVeil'
 import ShapeGrid from './ShapeGrid'
 import './studio.css'
@@ -65,7 +66,7 @@ const order=[home,projects,skills,experience,about,edu,community,cert,contact]
 order.forEach(el=>document.body.append(el));createRoot(nav).render(<Menu/>)
 const lead=home.querySelector('div')
 lead.className='lead'
-lead.querySelector('h1').innerHTML='I’m Vyas<span>.</span>'
+lead.querySelector('h1').innerHTML='I’m <span id="name">Vyas</span><span>.</span>'
 lead.querySelector('p').innerHTML='<strong>AI engineer &amp; ML researcher</strong><br>I build systems that read emotion across voice, text and video, and help people make decisions with data.'
 lead.insertAdjacentHTML('beforeend','<div class="cta"><a href="#projects">Explore work ↓</a><a href="https://github.com/veeda241">GitHub ↗</a></div>')
 home.insertAdjacentHTML('beforeend','<div class="portrait"><div><img src="./vyas.jpg" alt="Vyas Senthilkumar"></div><span>Chennai, India</span></div><div class="status">Open to research internships</div>')
@@ -88,9 +89,12 @@ const canvas=home.querySelector('canvas'),ctx=canvas.getContext('2d')
 let x=.65,y=.58,tx=x,ty=y,t=0,playing=!reduced,last=0,visible=true
 const layer=document.createElement('div')
 layer.className='layers';home.prepend(layer)
+const titleRoot=createRoot($("#name"))
 const backdrop=createRoot(layer)
 function layers(){
  const light=document.documentElement.dataset.mode==='light'
+ const colors=light?['#153bb8','#8121ad','#126080']:['#75eaff','#aea3ff','#ffaae7']
+ titleRoot.render(playing?<GradientText colors={colors} animationSpeed={5} followPointer>Vyas</GradientText>:<span style={{backgroundImage:'linear-gradient(90deg,'+colors.join(',')+')',backgroundClip:'text',color:'transparent'}}>Vyas</span>)
  backdrop.render(<>
  <DarkVeil color="#6543ff" paused={!playing} speed={.62} flow={1.2} mouseInteraction={playing} lightMode={light} intro={!reduced} brightness={1.4} quality={.45} />
  <ShapeGrid opacity={.23} shape="square" direction="diagonal" cellSize={48} lineColor={light?'#4754a4':'#abc2ff'} hoverColor="#ffffff" hoverFillColor="#a5b7ff" fillOpacity={.22} speed={.18} paused={!playing} intro={!reduced} fade={.2}/>
