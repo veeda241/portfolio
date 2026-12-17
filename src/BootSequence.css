@@ -1,0 +1,32 @@
+body:has(.boot){overflow:hidden}
+.boot.boot--sys{position:fixed;inset:0;z-index:999;background:radial-gradient(ellipse at 50% 42%,rgba(28,36,96,.95),#060814 70%);display:flex;align-items:center;justify-content:center;padding:24px;color:#f4f7ff;animation:none;transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1),filter .32s ease}
+.boot--sys[data-exiting=true]{opacity:0;transform:scale(1.035);filter:blur(6px);pointer-events:none}
+
+.boot-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:min(460px,90vw);padding:32px 16px}
+
+.boot-halo{position:absolute;top:50%;left:50%;width:min(420px,84vw);aspect-ratio:1;transform:translate(-50%,-54%);pointer-events:none}
+.boot-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(154,179,255,.14);mask-image:conic-gradient(from 0deg,#000 0 65%,transparent 85%,#000);-webkit-mask-image:conic-gradient(from 0deg,#000 0 65%,transparent 85%,#000);animation:boot-spin 7s linear infinite}
+.boot-ring--inner{inset:14%;border-color:rgba(100,238,229,.2);animation-duration:4.8s;animation-direction:reverse}
+@keyframes boot-spin{to{transform:rotate(360deg)}}
+
+.boot-eyebrow{position:relative;font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.22em;text-transform:uppercase;color:#9cb4ff;margin-bottom:14px;opacity:.9}
+
+.boot-wordmark{position:relative;margin:0 0 22px}
+.boot-wordmark .nova{margin:0;padding-left:.18em;font:800 clamp(56px,11vw,96px)/1 Poppins,system-ui,sans-serif;letter-spacing:.18em;justify-content:center;background:linear-gradient(120deg,#ffffff 12%,#93c5fd 48%,#64eee5 76%,#e899ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 8px 34px rgba(100,180,255,.32))}
+
+.boot-beam{position:relative;width:min(320px,76vw);height:3px;border-radius:999px;background:rgba(165,185,255,.16);overflow:hidden;margin-bottom:18px}
+.boot-beam__fill{position:relative;height:100%;width:100%;transform-origin:left;border-radius:inherit;background:linear-gradient(90deg,#60a5fa,#64eee5 60%,#e899ff);box-shadow:0 0 18px rgba(100,238,229,.7)}
+
+.boot-statusline{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;font:500 13.5px/1.3 Poppins,system-ui,sans-serif;color:#cdd7f6;margin-bottom:28px;min-height:22px}
+.boot-statusline__dot{width:7px;height:7px;border-radius:50%;background:#64eee5;box-shadow:0 0 10px #64eee5;flex:none;transition:background-color .2s ease,box-shadow .2s ease}
+.boot-statusline[data-online=true] .boot-statusline__dot{background:#50ebba;box-shadow:0 0 12px #50ebba}
+.boot-statusline__pct{font:600 12.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;color:#8faeff;padding:4px 9px;border-radius:999px;background:rgba(143,174,255,.1);border:1px solid rgba(143,174,255,.22)}
+.boot-statusline[data-online=true] .boot-statusline__pct{color:#6df4ca;background:rgba(80,235,186,.12);border-color:rgba(80,235,186,.35)}
+
+.boot--sys .skipIntro{position:relative;margin:0;padding:8px 16px;border-radius:999px;border:1px solid rgba(165,185,255,.22);background:rgba(255,255,255,.04);color:#b7c3e8;font:500 12px/1 Poppins,system-ui,sans-serif;letter-spacing:.03em;cursor:pointer;transition:color .16s ease,border-color .16s ease,background-color .16s ease,transform .15s ease}
+.boot--sys .skipIntro:hover{color:#ffffff;border-color:rgba(165,185,255,.55);background:rgba(165,185,255,.12)!important;transform:translateY(-1px)}
+
+@media(prefers-reduced-motion:reduce){
+ .boot-ring{animation:none}
+ .boot.boot--sys{transition:opacity .15s ease;filter:none!important}
+}

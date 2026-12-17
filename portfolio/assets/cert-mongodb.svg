@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001e2b"/>
+      <stop offset="100%" stop-color="#023430"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="44%">
+      <stop offset="0%" stop-color="#00ED64" stop-opacity=".26"/>
+      <stop offset="100%" stop-color="#00ED64" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="760" fill="url(#bg)"/>
+  <rect width="600" height="760" fill="url(#glow)"/>
+  <g transform="translate(300 285)">
+    <circle r="122" fill="rgba(0,237,100,0.05)" stroke="rgba(0,237,100,0.22)" stroke-width="1.5"/>
+    <!-- MongoDB leaf mark -->
+    <g transform="translate(0 -28)">
+      <path d="M0 -72 C24 -36 32 -4 26 24 C21 44 8 56 2 62 L0 74 L-2 62 C-8 56 -21 44 -26 24 C-32 -4 -24 -36 0 -72 Z" fill="#00ED64"/>
+      <path d="M0 -72 C24 -36 32 -4 26 24 C21 44 8 56 2 62 L0 74 Z" fill="#13AA52" opacity=".65"/>
+      <rect x="-1.5" y="-38" width="3" height="112" rx="1.5" fill="#B8E994" opacity=".7"/>
+    </g>
+    <text x="0" y="92" fill="#ffffff" font-family="Poppins,system-ui,sans-serif" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="-0.5">MongoDB</text>
+    <text x="0" y="122" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="13.5" font-weight="600" text-anchor="middle" letter-spacing="2.5">VECTOR SEARCH</text>
+  </g>
+</svg>

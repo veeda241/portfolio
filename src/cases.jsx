@@ -39,11 +39,12 @@ function Race(){
  <div className="ages" role="group" aria-label="Tyre age in laps">{examples.map(([laps],i)=><button key={laps} aria-pressed={pick===i} onClick={()=>set(i)}>{laps} laps</button>)}</div>
  <div aria-live="polite">{[['Pit now',pit],['Stay out',stay]].map(([choice,value])=><div className="prediction" key={choice}><span>{choice}</span><div><i style={{width:value/12*100+'%',background:value===Math.min(pit,stay)?'var(--accent)':'#8189a0'}}/></div><b>{value.toFixed(2)}</b></div>)}<p>Lower is better. Values represent estimated finishing positions.</p><p><strong>{pit<stay?'Pit now':'Stay out'}</strong> · At {age} laps the model favours this choice by {Math.abs(pit-stay).toFixed(2)} positions.</p></div></div>
 }
+const projImages=['./assets/proj-tessellate.svg','./assets/proj-dialogue.jpg','./assets/proj-nova.jpg','./assets/proj-examguard.svg']
 let root
 export function showCase(dialog,index){
  root??=createRoot(dialog)
  const [title,topic,description,stack,parts,links]=cases[index]
- root.render(<div className="caseBody" key={index}><div className="caseBar"><small>{topic}</small><button onClick={()=>dialog.close()}>Close ×</button></div><FadeContent trigger="mount" duration={0.35} className="caseText"><h2>{title}</h2><p className="deckline">{description}</p><p className="tools">{stack}</p>
+ root.render(<div className="caseBody" key={index}><div className="caseBar"><small>{topic}</small><button onClick={()=>dialog.close()}>Close ×</button></div><FadeContent trigger="mount" duration={0.35} className="caseText"><img className="caseHero" src={projImages[index]} alt={title}/><h2>{title}</h2><p className="deckline">{description}</p><p className="tools">{stack}</p>
  {parts.map(([heading,body],i)=><div key={heading}><h4>{heading}</h4><p>{body}</p>{index===0&&i===0&&<Race/>}</div>)}
  <div className="resources">{links.map(([name,url])=><a key={name} href={url} target="_blank" rel="noopener">{name} ↗</a>)}</div>
  <button onClick={()=>showCase(dialog,(index+1)%cases.length)}>Next project · {cases[(index+1)%cases.length][0]} →</button></FadeContent></div>)

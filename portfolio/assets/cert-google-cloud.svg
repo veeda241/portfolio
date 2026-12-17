@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1529"/>
+      <stop offset="100%" stop-color="#172c52"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="42%">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="760" fill="url(#bg)"/>
+  <rect width="600" height="760" fill="url(#glow)"/>
+  <g transform="translate(300 285)">
+    <circle r="118" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+    <!-- Clean Google Cloud 4-color mark -->
+    <g transform="translate(0 -26)" fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-46 -6 A48 48 0 0 1 38 -22" stroke="#EA4335"/>
+      <path d="M38 -22 A34 34 0 0 1 46 42" stroke="#4285F4"/>
+      <path d="M46 42 H-40" stroke="#34A853"/>
+      <path d="M-40 42 A30 30 0 0 1 -46 -6" stroke="#FBBC05"/>
+    </g>
+    <text x="0" y="76" fill="#ffffff" font-family="Poppins,system-ui,sans-serif" font-size="30" font-weight="700" text-anchor="middle" letter-spacing="-0.5">Google Cloud</text>
+    <text x="0" y="106" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="2.5">VERTEX AI</text>
+  </g>
+</svg>

@@ -1,11 +1,16 @@
 body{isolation:isolate}
-canvas.waveSurface{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:120;transform-origin:0 50%;transform:scaleX(var(--scroll-p,0));background:linear-gradient(90deg,#32c5ff,#9674ff,#f273ec);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 65%,transparent);pointer-events:none}
 #home{background:transparent}
-#home .layers{opacity:.66}
+#home .layers{opacity:.72}
 #home .layers::after{display:none}
-#home .layers .dark-veil-container{opacity:.45!important}
-body #projects,body #experience,body #education,body #certifications,body #contact,body #skills,body #about,body #community{background:color-mix(in srgb,var(--bg) 74%,transparent)}
-#home .lead{background:radial-gradient(ellipse at 30% 52%,var(--bg),transparent 72%)}
+#home .layers .dark-veil-container{opacity:.42!important}
+body #about,body #projects,body #certifications,body #community{background:color-mix(in srgb,var(--bg) 24%,transparent)}
+body #experience,body #skills,body #education,body #contact{background:color-mix(in srgb,var(--panel) 28%,transparent)}
+#home .lead{background:radial-gradient(ellipse at 30% 52%,color-mix(in srgb,var(--bg) 50%,transparent),transparent 74%)}
+aside,#certifications li{background:color-mix(in srgb,var(--bg) 68%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:16px;padding:22px 26px;margin-bottom:14px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+aside:hover,#certifications li:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 16px 36px -18px color-mix(in srgb,var(--accent) 32%,transparent)}
+#certifications ul{border:none;display:grid;gap:10px}
+#certifications li{margin-bottom:0;text-align:left}
 #menus{height:78px;position:relative;z-index:50}
 #menus nav.bubble-menu{top:0;padding:12px var(--pad);background:transparent;border:none;min-height:70px}
 #menus .bubble a{color:#11152b;font-size:20px;font-weight:700;padding:0}
@@ -21,7 +26,7 @@ body:has(.boot) #menus,body:has(.boot) #connections{visibility:hidden}
 #home .cta button.specular-button canvas,.feature button canvas{inset:-24px;mask-image:none;z-index:1}
 .specular-button:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55,transparent 70%);animation:glint 3s infinite}
 @keyframes glint{0%,12%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
-.featured{background:var(--panel);border-bottom:1px solid var(--line);padding:24px var(--pad)}
+.featured{background:color-mix(in srgb,var(--panel) 72%,transparent);border-bottom:1px solid var(--line);padding:24px var(--pad)}
 .feature,.dots{display:flex;align-items:center;gap:20px}
 .feature small{color:var(--accent)}
 .featureTitle{color:var(--ink);text-align:left;font-size:clamp(16px,2vw,25px);padding:0;border:none;animation:slideUp .5s both;margin-right:auto}
@@ -49,4 +54,9 @@ body:has(.boot) #menus,body:has(.boot) #connections{visibility:hidden}
 .feature{display:grid;grid-template-columns:1fr auto;gap:10px}.featureTitle{grid-column:1/-1;grid-row:2}.dots{justify-self:end}.feature .specular-button{display:none}
 #home .cta button.specular-button{padding:14px 16px;font-size:14px}
 }
+#projects .magic-bento__card[data-image] .magic-bento__content{color:#f8f9ff}
+#projects .magic-bento__card[data-image] .magic-bento__content small{color:#b8c8ff;text-shadow:0 2px 10px rgba(6,8,20,.75)}
+#projects .magic-bento__card[data-image] .projectName{margin-top:auto;color:#ffffff;text-shadow:0 2px 16px rgba(4,6,18,.85)}
+#projects .magic-bento__card[data-image] .summary{color:rgba(240,244,255,.86);text-shadow:0 1px 10px rgba(4,6,18,.8)}
+#projects .magic-bento__scrim{background:linear-gradient(to top,rgba(7,9,20,.92) 0%,rgba(7,9,20,.72) 34%,rgba(7,9,20,.24) 68%,rgba(7,9,20,.12) 100%)}
 @media(prefers-reduced-motion:reduce){.specular-button:before{animation:none}}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1538"/>
+      <stop offset="100%" stop-color="#222d73"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="44%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="760" fill="url(#bg)"/>
+  <rect width="600" height="760" fill="url(#glow)"/>
+  <g transform="translate(300 288)">
+    <circle r="122" fill="rgba(255,255,255,0.04)" stroke="rgba(147,197,253,0.22)" stroke-width="1.5"/>
+    <!-- Stylized TATA T emblem -->
+    <g transform="translate(0 -28)">
+      <path d="M-76 -26 C-28 -44 28 -44 76 -26 C52 -16 26 -16 14 -15 L14 48 L-14 48 L-14 -15 C-26 -16 -52 -16 -76 -26 Z" fill="#60a5fa"/>
+      <path d="M-84 -32 C-30 -54 30 -54 84 -32" fill="none" stroke="#bfdbfe" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <text x="0" y="72" fill="#ffffff" font-family="Poppins,system-ui,sans-serif" font-size="38" font-weight="800" text-anchor="middle" letter-spacing="8">TATA</text>
+    <text x="0" y="106" fill="#bfdbfe" font-family="ui-monospace,monospace" font-size="13.5" font-weight="600" text-anchor="middle" letter-spacing="2.5">FORAGE · GENAI</text>
+  </g>
+</svg>

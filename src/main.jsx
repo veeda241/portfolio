@@ -1,11 +1,8 @@
-import ThoughtLine from './ThoughtLine'
-import FadeContent from './FadeContent'
-import AnimatedContent from './AnimatedContent'
 import {createRoot} from 'react-dom/client'
 import {useState,useEffect} from 'react'
 import SplitText from './components/SplitText'
 import {createPortal} from 'react-dom'
-import BlurText from './BlurText'
+import BootSequence from './BootSequence'
 import '@fontsource/poppins/latin-500.css'
 import '@fontsource/poppins/latin-700.css'
 import './orbit.css'
@@ -17,18 +14,19 @@ import DarkVeil from './DarkVeil'
 import ShapeGrid from './ShapeGrid'
 import './studio.css'
 import {Navigation,Action,Spotlight,Highlights,Contact,waves} from './dynamic'
+import {InteractiveSkills,ExperienceTimeline,CertificationsGrid,ContactHub} from './InteractiveSections'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const $=s=>document.querySelector(s)
 const intro=createRoot($('#intro'))
 function Boot(){
- const [phase,set]=useState(0)
- useEffect(()=>{const ids=[650,1300,2240,3100].map((ms,i)=>setTimeout(()=>set(i+1),ms));return()=>ids.forEach(clearTimeout)},[])
- const steps=['Profile and skills','Project case studies','Writing and connections']
- return phase<4?<div className="boot">
- <AnimatedContent trigger="mount" distance={reduced?0:20} duration={.55}><small>PORTFOLIO / VYAS S</small>
- {reduced?<div className="nova">NOVA</div>:<BlurText className="nova" text="NOVA" animateBy="letters" delay={75}/>}</AnimatedContent>
- <FadeContent trigger="mount" duration={.4} className="introSteps"><ThoughtLine working={phase<3} steps={steps.slice(0,phase+1)} label="Loading portfolio" doneLabel="Ready in" glyph="sparkle" color="#e7ebff" glyphColor="#a2ccff" fontSize={17} collapsible={false} collapseOnSettle={false} showTimer/></FadeContent>
- <button className="skipIntro" autoFocus onClick={()=>set(4)}>Skip intro →</button></div>:createPortal(reduced?"Hello, you!":<SplitText text="Hello, you!" delay={100} duration={0.6} tag="span" trigger="load"/>,document.getElementById("welcome"))
+ const [runId,setRunId]=useState(0)
+ const [done,setDone]=useState(false)
+ useEffect(()=>{
+  const onReboot=()=>{setDone(false);setRunId(r=>r+1)}
+  window.addEventListener('portfolio-boot',onReboot)
+  return()=>window.removeEventListener('portfolio-boot',onReboot)
+ },[])
+ return !done?<BootSequence key={runId} reduced={reduced} onDone={()=>setDone(true)}/>:createPortal(reduced?"Hello, you!":<SplitText text="Hello, you!" delay={30} duration={0.35} tag="span" trigger="load"/>,document.getElementById("welcome"))
 }
 intro.render(<Boot/>)
 const header=$('header'),main=$('main'),nav=$('nav'),footer=$('footer')
@@ -54,28 +52,24 @@ $('header small').remove()
 $('header h1').outerHTML='<h3>Vyas Senthilkumar</h3>'
 const links=document.createElement('div');links.className='socials';links.append(...socials);$('header div').append(links)
 const rows=[...main.querySelectorAll('aside')]
-experience.append(...rows.slice(0,3));edu.append(rows[4]);community.append(rows[5])
-cert.innerHTML+='<ul>'+['Google Cloud · Vertex AI Prompt Design','IBM · Deep Learning with TensorFlow','IBM · AI Fundamentals','MongoDB · AI-Powered Search with Vector Search','Tata · GenAI Data Analytics Simulation (Forage)','Infosys Springboard · Data Science Foundation','Outskill · Generative AI Mastermind'].map(t=>'<li>'+t+'</li>').join('')+'</ul>'
-projects.append($('section'));contact.append(footer);footer.append(socials[1].cloneNode(true))
+edu.append(rows[4]);community.append(rows[5])
+const expMount=document.createElement('div');experience.append(expMount)
+const certMount=document.createElement('div');cert.append(certMount)
+projects.append($('section'));contact.append(footer);footer.replaceChildren()
+const contactMount=document.createElement('div');footer.append(contactMount)
 main.remove()
 function Menu(){return <><Navigation/><Theme/></>}
 
-const data=[['ML','Machine learning','PyTorch, TensorFlow, Keras, CatBoost, scikit-learn'],['AI','Language models','Hugging Face, LangChain, LlamaIndex, Gemini'],['Py','Programming','Python, SQL, TypeScript, JavaScript'],['CV','Computer vision','YOLOv8, MediaPipe, Vision Transformers'],['DB','Retrieval','FAISS, ChromaDB, Pinecone, MongoDB Vector Search'],['API','Deployment','FastAPI, Flask, Node.js, Docker, GitHub Actions'],['F1','Evaluation','Grouped cross-validation, macro-F1, RMSE, MAE']]
-function Skills(){
- const [i,set]=useState(0)
- return <><div className="hex">{[0,2,5].map((a,r)=><div key={a}>{data.slice(a,a+(r===1?3:2)).map(([label,title],j)=><button key={label} title={title} aria-pressed={i===a+j} onClick={()=>set(a+j)}>{label}</button>)}</div>)}</div><div aria-live="polite"><h3>{data[i][1]}</h3><p>{data[i][2]}</p></div></>
-}
-const holder=document.createElement('div');skills.append(holder);createRoot(holder).render(<Skills/>)
+const holder=document.createElement('div');skills.append(holder)
 
-home.insertAdjacentElement('afterend',projects)
-const order=[home,projects,skills,experience,about,edu,community,cert,contact]
+const order=[home,about,experience,projects,skills,cert,edu,community,contact]
 order.forEach(el=>document.body.append(el));const menuMount=document.createElement('div');menuMount.id='menus';nav.replaceWith(menuMount);createRoot(menuMount).render(<Menu/>)
 const lead=home.querySelector('div')
 lead.className='lead'
 lead.querySelector('h1').innerHTML='I’m <span id="name">Vyas</span><span>.</span>'
 lead.querySelector('p').innerHTML='<strong>AI engineer &amp; ML researcher</strong><br>I build systems that read emotion across voice, text and video, and help people make decisions with data.'
 lead.insertAdjacentHTML('beforeend','<div class="cta"><a href="#projects">Explore work ↓</a><a href="https://github.com/veeda241">GitHub ↗</a></div>')
-home.insertAdjacentHTML('beforeend','<div class="portrait"><div><img src="./vyas.jpg" alt="Vyas Senthilkumar"></div><span>Chennai, India</span></div><div class="status">Open to research internships</div>')
+home.insertAdjacentHTML('beforeend','<div class="portrait"><div><img src="./vyas.jpg" alt="Vyas Senthilkumar"></div><span>Chennai, India</span></div><a class="status" href="#contact">Open to research internships · Let’s talk →</a>')
 about.querySelector('figure').remove()
 projects.querySelector('h2').textContent='Selected work'
 skills.querySelector('h2').textContent='Technical skills'
@@ -98,16 +92,21 @@ document.body.append(dialog)
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 const cards=[...grid.querySelectorAll('article')]
 const summaries=['Compare pit strategies across five tyre ages in a simulated race.','92.7% accuracy on six speech emotion classes.','Three signals for a session-level report.','Live proctoring with face, gaze and device detection.']
+const projImages=['./assets/proj-tessellate.svg','./assets/proj-dialogue.jpg','./assets/proj-nova.jpg','./assets/proj-examguard.svg']
 const items=cards.map((card,i)=>{
  const title=card.querySelector('h3').textContent
  const label=card.querySelector('small').textContent
- const visual=card.querySelector('svg').outerHTML
- return {title,colSpan:i===0||i===3?2:1,content:<><small>{label}</small><div className={'drawing d'+i} dangerouslySetInnerHTML={{__html:visual}}/><div className="projectName">{title} ↗</div><div className="summary">{summaries[i]}</div></>,onClick:()=>{
+ return {title,image:projImages[i],colSpan:i===0||i===3?2:1,content:<><small>{label}</small><div className="projectName">{title} ↗</div><div className="summary">{summaries[i]}</div></>,onClick:()=>{
   showCase(dialog,i)
  }}
 })
 grid.replaceChildren()
 const bento=createRoot(grid)
+const openProject=i=>showCase(dialog,i)
+createRoot(holder).render(<InteractiveSkills onOpenCase={openProject}/>)
+createRoot(expMount).render(<ExperienceTimeline/>)
+createRoot(certMount).render(<CertificationsGrid/>)
+createRoot(contactMount).render(<ContactHub/>)
 waves()
 const action=document.createElement('div');lead.querySelector('.cta a').replaceWith(action)
 createRoot(action).render(<Action onClick={()=>location.hash='projects'}>Explore work ↓</Action>)
@@ -115,7 +114,7 @@ const featured=document.createElement('div');featured.className='featured';home.
 if(!reduced){const highlight=document.createElement('div');highlight.className='highlights';skills.append(highlight);createRoot(highlight).render(<Highlights/>)}
 const contactRoot=createRoot(contact.querySelector('h2'))
 const canvas=home.querySelector('canvas'),ctx=canvas.getContext('2d')
-let x=.65,y=.58,tx=x,ty=y,t=0,playing=!reduced,last=0,visible=true
+let x=.65,y=.58,tx=x,ty=y,t=0,pulse=0,playing=!reduced,last=0,visible=true
 const layer=document.createElement('div')
 layer.className='layers';home.prepend(layer)
 const role=lead.querySelector('strong')
@@ -139,8 +138,8 @@ function layers(){
  workRoot.render(playing?<TechText {...tech} text="Selected work" align="left" fontSize={58}/>: 'Selected work')
  titleRoot.render(playing?<GradientText colors={colors} animationSpeed={5} followPointer>Vyas</GradientText>:<span style={{backgroundImage:'linear-gradient(90deg,'+colors.join(',')+')',backgroundClip:'text',color:'transparent'}}>Vyas</span>)
  backdrop.render(<>
- <DarkVeil color="#6543ff" paused={!playing} speed={.62} flow={1.2} mouseInteraction={playing} lightMode={light} intro={!reduced} brightness={1.4} quality={.45} />
- <ShapeGrid opacity={.23} shape="square" direction="diagonal" cellSize={48} lineColor={light?'#4754a4':'#abc2ff'} hoverColor="#ffffff" hoverFillColor="#a5b7ff" fillOpacity={.22} speed={.18} paused={!playing} intro={!reduced} fade={.2}/>
+ <DarkVeil color="#6543ff" paused={!playing} speed={.62} flow={1.2} mouseInteraction={playing} lightMode={light} intro={!reduced} brightness={1.4} quality={.3} />
+ <ShapeGrid opacity={.23} shape="square" direction="diagonal" cellSize={48} lineColor={light?'#4754a4':'#abc2ff'} hoverColor="#ffffff" hoverFillColor="#a5b7ff" fillOpacity={.22} glow={0} speed={.18} paused={!playing} intro={!reduced} fade={.2}/>
  </>)
 }
 matchMedia('(max-width:850px)').addEventListener('change',layers);matchMedia('(max-width:979px)').addEventListener('change',layers)
@@ -156,7 +155,7 @@ function draw(){
  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h)
 const positions=w<850?[[.11,.24],[.88,.11],[.78,.85]]:[[.48,.23],[.56,.68],[.94,.39],[.07,.84]]
  positions.forEach(([u,v],k)=>{
- const a=t*.39+k*1.8,b=.8*Math.sin(t*.46+k),size=Math.min(w*.068,61)
+ const a=t*.39+k*1.8+pulse*.55,b=.8*Math.sin(t*.46+k),size=Math.min(w*.068,61)*(1+pulse*.34)
  const nodes=Array.from({length:6},(_,j)=>{
  const angle=j*Math.PI/3+a,depth=Math.sin(angle)*Math.sin(b)
  return [u*w+Math.cos(angle)*size+Math.sin(t*.52+k)*22+(x-.5)*30,v*h+Math.sin(angle)*size*Math.cos(b)+Math.cos(t*.6+k)*27+(y-.5)*26,depth]
@@ -175,11 +174,16 @@ const positions=w<850?[[.11,.24],[.88,.11],[.78,.85]]:[[.48,.23],[.56,.68],[.94,
 }
 function tick(now){
  if(!playing||!visible)return
- if(now-last>25){t+=Math.min(.05,(now-last)/1000);last=now;x+=(tx-x)*.065;y+=(ty-y)*.065;draw()}
+ const dt=last?Math.min(.05,(now-last)/1000):1/60
+ t+=dt;last=now
+ const k=1-Math.exp(-dt*18)
+ x+=(tx-x)*k;y+=(ty-y)*k;pulse*=Math.exp(-dt*4.5);draw()
  requestAnimationFrame(tick)
 }
-home.onpointermove=e=>{const r=home.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height}
-home.onpointerleave=()=>{tx=.65;ty=.58}
+const portraitImg=home.querySelector('.portrait img')
+home.onpointermove=e=>{const r=home.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;if(portraitImg&&!reduced){portraitImg.style.setProperty('--px',((tx-.5)*-16).toFixed(1)+'px');portraitImg.style.setProperty('--py',((ty-.5)*-12).toFixed(1)+'px')}}
+home.onpointerdown=()=>{pulse=1}
+home.onpointerleave=()=>{tx=.65;ty=.58;if(portraitImg){portraitImg.style.setProperty('--px','0px');portraitImg.style.setProperty('--py','0px')}}
 new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(!was&&visible)requestAnimationFrame(tick)}).observe(home)
 addEventListener('resize',draw);draw();requestAnimationFrame(tick)
 if(location.hash==='#about')about.scrollIntoView();
