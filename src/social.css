@@ -1,0 +1,15 @@
+#projects .tech-text canvas{z-index:auto;position:static}
+#connections{position:fixed;inset:50% 0 auto auto;transform:translateY(-50%);z-index:9;pointer-events:none}
+#connections .side{position:relative;height:min(405px,75vh);width:78px}
+#connections .dock{pointer-events:auto}
+#connections button{margin:0;line-height:1}
+#connections .dock-item{padding:0;border:0;background:transparent!important}
+#connections .dock-face{display:grid;place-items:center;color:white}
+#connections .handle{display:none;pointer-events:auto}
+@media(max-width:920px){
+#connections .side:not(.expanded){display:none}
+#connections .handle{display:block;position:absolute;right:0;top:50%;background:#23274a;color:white;width:34px;height:46px;padding:0;border:1px solid #959fe4;border-radius:16px 0 0 16px;font-size:21px;transform:translateY(-50%)}
+#connections .handle[aria-expanded=true]{right:67px}
+}
+@media(min-width:921px) and (max-width:1250px){:root{--pad:78px}}
+#connections .dock-face svg{width:22px;height:22px}#projects .tech-text canvas{display:block;max-width:100%}

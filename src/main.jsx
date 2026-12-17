@@ -6,6 +6,7 @@ import BlurText from './BlurText'
 import '@fontsource/poppins/latin-500.css'
 import '@fontsource/poppins/latin-700.css'
 import './orbit.css'
+import MagicBento from './MagicBento'
 import TechText from './TechText'
 import GradientText from './GradientText'
 import DarkVeil from './DarkVeil'
@@ -50,7 +51,7 @@ main.remove()
 function Menu(){
  const [active,set]=useState('home'),[open,toggle]=useState(false)
  useEffect(()=>{const check=()=>set(order.filter(b=>b.getBoundingClientRect().top<=innerHeight*.4).at(-1)?.id||'home');check();addEventListener('scroll',check)},[])
- return <><a href="#home" onClick={()=>toggle(false)}><b>V</b> Vyas S.</a><button aria-expanded={open} onClick={()=>toggle(!open)}>☰ Menu</button><div className={open?'open':''}>{[0,7,2,3,1,8].map(i=><a key={i} href={'#'+blocks[i].id} aria-current={active===blocks[i].id?'location':undefined} onClick={()=>toggle(false)}>{names[i]}</a>)}</div><Theme/></>
+ return <><a href="#home" onClick={()=>toggle(false)}><b>V</b> Vyas S.</a><button aria-expanded={open} onClick={()=>toggle(!open)}>☰ Menu</button><div className={open?'open':''}>{[0,7,2,3,1,8].map(i=><a key={i} href={'#'+blocks[i].id} aria-current={active===blocks[i].id?'location':undefined} onClick={()=>toggle(false)}>{names[i]}</a>)}<a href="./blog/">Blog</a></div><Theme/></>
 }
 
 const data=[['ML','Machine learning','PyTorch, TensorFlow, Keras, CatBoost, scikit-learn'],['AI','Language models','Hugging Face, LangChain, LlamaIndex, Gemini'],['Py','Programming','Python, SQL, TypeScript, JavaScript'],['CV','Computer vision','YOLOv8, MediaPipe, Vision Transformers'],['DB','Retrieval','FAISS, ChromaDB, Pinecone, MongoDB Vector Search'],['API','Deployment','FastAPI, Flask, Node.js, Docker, GitHub Actions'],['F1','Evaluation','Grouped cross-validation, macro-F1, RMSE, MAE']]
@@ -84,6 +85,30 @@ projects.querySelectorAll('article').forEach((card,i)=>{
  const extra=card.querySelector('p+p')
  if(extra){const details=document.createElement('details');details.innerHTML='<summary>Model results</summary>';details.append(extra);card.querySelector('p').after(details)}
 })
+const grid=projects.querySelector('section')
+const dialog=document.createElement('dialog')
+dialog.className='study'
+document.body.append(dialog)
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+const cards=[...grid.querySelectorAll('article')]
+const summaries=['18% lower RMSE than the baseline on held-out circuits.','92.7% accuracy on six speech emotion classes.','Three signals for a session-level report.','Live proctoring with face, gaze and device detection.']
+const items=cards.map((card,i)=>{
+ const title=card.querySelector('h3').textContent
+ const label=card.querySelector('small').textContent
+ const visual=card.querySelector('svg').outerHTML
+ return {title,colSpan:i===0||i===3?2:1,content:<><small>{label}</small><div className={'drawing d'+i} dangerouslySetInnerHTML={{__html:visual}}/><div className="projectName">{title} ↗</div><div className="summary">{summaries[i]}</div></>,onClick:()=>{
+  const copy=card.cloneNode(true)
+  copy.querySelector('svg').remove()
+  const details=copy.querySelector('details')
+  if(details)details.open=true
+  const close=document.createElement('button')
+  close.textContent='Close ×';close.onclick=()=>dialog.close()
+  copy.prepend(close)
+  dialog.replaceChildren(copy);dialog.setAttribute('aria-label',title);dialog.showModal()
+ }}
+})
+grid.replaceChildren()
+const bento=createRoot(grid)
 const canvas=home.querySelector('canvas'),ctx=canvas.getContext('2d')
 let x=.65,y=.58,tx=x,ty=y,t=0,playing=!reduced,last=0,visible=true
 const layer=document.createElement('div')
@@ -102,6 +127,7 @@ const backdrop=createRoot(layer)
 function layers(){
  const light=document.documentElement.dataset.mode==='light'
  const colors=light?['#153bb8','#8121ad','#126080']:['#75eaff','#aea3ff','#ffaae7']
+ bento.render(<MagicBento items={items} columns={innerWidth<980?1:3} rowHeight={340} gap={18} theme={light?'light':'dark'} enableTilt={!reduced} enableStars={!reduced} particleCount={9} disableAnimations={reduced} textAutoHide={false}/>)
  const tech={fontFamily:'Poppins',fontWeight:700,color:light?'#10142e':'#fafaff',accentColor:light?'#583cb3':'#a8baff',labels:false,selection:false,draggable:false,speed:.65,strokeWidth:1,specks:5}
  roleRoot.render(playing?<TechText {...tech} text={profession} fontSize={26} align={innerWidth<=850?'center':'left'} reach={90}/>:profession)
  workRoot.render(playing?<TechText {...tech} text="Selected work" align="left" fontSize={58}/>: 'Selected work')
@@ -111,7 +137,7 @@ function layers(){
  <ShapeGrid opacity={.23} shape="square" direction="diagonal" cellSize={48} lineColor={light?'#4754a4':'#abc2ff'} hoverColor="#ffffff" hoverFillColor="#a5b7ff" fillOpacity={.22} speed={.18} paused={!playing} intro={!reduced} fade={.2}/>
  </>)
 }
-matchMedia('(max-width:850px)').addEventListener('change',layers)
+matchMedia('(max-width:850px)').addEventListener('change',layers);matchMedia('(max-width:979px)').addEventListener('change',layers)
 layers()
 function draw(){
  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2)
