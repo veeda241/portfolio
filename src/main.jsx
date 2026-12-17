@@ -1,3 +1,6 @@
+import ThoughtLine from './ThoughtLine'
+import FadeContent from './FadeContent'
+import AnimatedContent from './AnimatedContent'
 import {createRoot} from 'react-dom/client'
 import {useState,useEffect} from 'react'
 import SplitText from './components/SplitText'
@@ -17,9 +20,14 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const $=s=>document.querySelector(s)
 const intro=createRoot($('#intro'))
 function Boot(){
- const [show,set]=useState(true)
- useEffect(()=>{const timer=setTimeout(()=>set(false),3000);return ()=>clearTimeout(timer)},[])
- return show?<div className="boot"><small> SYSTEM INITIATION </small>{reduced?<div className="nova">NOVA</div>:<BlurText className="nova" text="NOVA" animateBy="letters" delay={110}/>}<div className="track"/><small>Initializing portfolio…</small><button autoFocus onClick={()=>set(false)}>Skip intro →</button></div>:createPortal(reduced?"Hello, you!":<SplitText text="Hello, you!" delay={100} duration={0.6} tag="span" trigger="load"/>,document.getElementById("welcome"))
+ const [phase,set]=useState(0)
+ useEffect(()=>{const ids=[650,1300,2240,3100].map((ms,i)=>setTimeout(()=>set(i+1),ms));return()=>ids.forEach(clearTimeout)},[])
+ const steps=['Profile and skills','Project case studies','Writing and connections']
+ return phase<4?<div className="boot">
+ <AnimatedContent trigger="mount" distance={reduced?0:20} duration={.55}><small>PORTFOLIO / VYAS S</small>
+ {reduced?<div className="nova">NOVA</div>:<BlurText className="nova" text="NOVA" animateBy="letters" delay={75}/>}</AnimatedContent>
+ <FadeContent trigger="mount" duration={.4} className="introSteps"><ThoughtLine working={phase<3} steps={steps.slice(0,phase+1)} label="Loading portfolio" doneLabel="Ready in" glyph="sparkle" color="#e7ebff" glyphColor="#a2ccff" fontSize={17} collapsible={false} collapseOnSettle={false} showTimer/></FadeContent>
+ <button className="skipIntro" autoFocus onClick={()=>set(4)}>Skip intro →</button></div>:createPortal(reduced?"Hello, you!":<SplitText text="Hello, you!" delay={100} duration={0.6} tag="span" trigger="load"/>,document.getElementById("welcome"))
 }
 intro.render(<Boot/>)
 const header=$('header'),main=$('main'),nav=$('nav'),footer=$('footer')

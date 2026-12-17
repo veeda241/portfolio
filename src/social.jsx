@@ -23,3 +23,10 @@ function Social(){
  return <><button className="handle" aria-label="Social links" aria-expanded={open} onClick={()=>set(!open)}>{open?'×':'↗'}</button><div className={'side '+(open?'expanded':'')}><Dock items={items} position="right" baseItemSize={36} magnification={matchMedia('(prefers-reduced-motion: reduce)').matches?36:50} panelHeight={48} gap={7} distance={96}/></div></>
 }
 createRoot(host).render(<Social/>)
+
+import TargetCursor from './TargetCursor'
+if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+ const cursor=document.createElement('div')
+ document.body.append(cursor)
+ createRoot(cursor).render(<TargetCursor targetSelector="a,button:not(:disabled),.magic-bento__card,[role=tab]" showLabel={false} size={26} cornerSize={8} thickness={2} hideDefaultCursor={false}/>)
+}

@@ -1,3 +1,4 @@
+import FadeContent from './FadeContent'
 import {createRoot} from 'react-dom/client'
 import {useState} from 'react'
 import './cases.css'
@@ -42,10 +43,10 @@ let root
 export function showCase(dialog,index){
  root??=createRoot(dialog)
  const [title,topic,description,stack,parts,links]=cases[index]
- root.render(<div className="caseBody" key={index}><div className="caseBar"><small>{topic}</small><button onClick={()=>dialog.close()}>Close ×</button></div><div className="caseText"><h2>{title}</h2><p className="deckline">{description}</p><p className="tools">{stack}</p>
+ root.render(<div className="caseBody" key={index}><div className="caseBar"><small>{topic}</small><button onClick={()=>dialog.close()}>Close ×</button></div><FadeContent trigger="mount" duration={0.35} className="caseText"><h2>{title}</h2><p className="deckline">{description}</p><p className="tools">{stack}</p>
  {parts.map(([heading,body],i)=><div key={heading}><h4>{heading}</h4><p>{body}</p>{index===0&&i===0&&<Race/>}</div>)}
  <div className="resources">{links.map(([name,url])=><a key={name} href={url} target="_blank" rel="noopener">{name} ↗</a>)}</div>
- <button onClick={()=>showCase(dialog,(index+1)%cases.length)}>Next project · {cases[(index+1)%cases.length][0]} →</button></div></div>)
+ <button onClick={()=>showCase(dialog,(index+1)%cases.length)}>Next project · {cases[(index+1)%cases.length][0]} →</button></FadeContent></div>)
  dialog.setAttribute('aria-label',title)
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0

@@ -104,3 +104,5 @@ nav button:hover,#home button:hover{background:var(--solid)!important;color:var(
 .study article:hover{transform:none}.study h3,.study strong{color:var(--ink)}.study button{color:var(--ink);float:right;margin:0 0 12px 10px}.study h3{clear:both}
 .study article a{margin-top:22px}
 @media(max-width:979px){.drawing{min-height:135px}}
+
+.boot{color:#fff;text-align:center;overflow:auto}.boot .introSteps{height:148px;width:min(300px,86vw);text-align:left}.boot .nova{justify-content:center}.boot .skipIntro{margin:8px 0}.boot .introSteps button{margin:0;padding:0;border:none}@media(max-height:470px){.boot .nova{font-size:52px;margin:6px auto}.boot .introSteps{height:120px}}
