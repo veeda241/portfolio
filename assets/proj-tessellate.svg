@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050b1a"/>
+      <stop offset="55%" stop-color="#0b1a3c"/>
+      <stop offset="100%" stop-color="#071226"/>
+    </linearGradient>
+    <radialGradient id="trackGlow" cx="56%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#2b6ef6" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#2b6ef6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#60a5fa" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="pitLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity=".2"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="stayLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity=".15"/>
+      <stop offset="55%" stop-color="#fbbf24" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="carBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="45%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="glowBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#trackGlow)"/>
+
+  <!-- Subtle telemetry grid -->
+  <g stroke="#3b82f6" stroke-opacity=".08" stroke-width="1">
+    <path d="M0 120 H1280 M0 240 H1280 M0 360 H1280 M0 480 H1280 M0 600 H1280"/>
+    <path d="M160 0 V720 M320 0 V720 M480 0 V720 M640 0 V720 M800 0 V720 M960 0 V720 M1120 0 V720"/>
+  </g>
+
+  <!-- Circuit & Counterfactual Pit-vs-Stay Trajectory Arcs -->
+  <g fill="none">
+    <path d="M-40 490 C280 465 510 345 790 275 C990 225 1140 215 1340 235" stroke="#1e293b" stroke-width="130" stroke-opacity=".55"/>
+    <path d="M-40 490 C280 465 510 345 790 275 C990 225 1140 215 1340 235" stroke="#60a5fa" stroke-width="2" stroke-opacity=".24" stroke-dasharray="14 14"/>
+    <!-- Pit branch (will_pit = 1) -->
+    <path d="M620 325 C790 355 940 445 1300 475" stroke="url(#pitLine)" stroke-width="4" filter="url(#glowBlur)"/>
+    <path d="M620 325 C790 355 940 445 1300 475" stroke="#a5f3fc" stroke-width="1.5" stroke-dasharray="8 8"/>
+    <!-- Stay out (will_pit = 0) -->
+    <path d="M620 325 C800 265 1000 210 1300 205" stroke="url(#stayLine)" stroke-width="3.5" stroke-dasharray="10 8"/>
+  </g>
+
+  <!-- Telemetry projection nodes -->
+  <g filter="url(#glowBlur)">
+    <circle cx="885" cy="402" r="7" fill="#22d3ee"/>
+    <circle cx="885" cy="402" r="15" fill="none" stroke="#22d3ee" stroke-opacity=".5" stroke-width="1.5"/>
+    <circle cx="1065" cy="450" r="6" fill="#38bdf8"/>
+    <circle cx="935" cy="246" r="6" fill="#fbbf24"/>
+    <circle cx="1140" cy="215" r="5" fill="#fbbf24" fill-opacity=".85"/>
+  </g>
+
+  <!-- Complete F1 Car centered cleanly in frame (pointing right-up toward trajectory split) -->
+  <g transform="translate(650 315) rotate(-14) scale(0.92)">
+    <!-- Ground shadow & underfloor aero glow -->
+    <ellipse cx="0" cy="14" rx="235" ry="52" fill="#020617" opacity=".78"/>
+    <ellipse cx="0" cy="4" rx="185" ry="30" fill="#38bdf8" opacity=".18" filter="url(#glowBlur)"/>
+
+    <!-- CFD Aerodynamic Wind-Tunnel Streamlines -->
+    <g fill="none" stroke="url(#aero)" stroke-linecap="round">
+      <path d="M-295 -36 C-150 -52 20 -54 235 -30" stroke-width="2.2" opacity=".75"/>
+      <path d="M-285 -16 C-130 -32 40 -34 250 -12" stroke-width="3" opacity=".92"/>
+      <path d="M-285 16 C-130 32 40 34 250 12" stroke-width="3" opacity=".92"/>
+      <path d="M-295 36 C-150 52 20 54 235 30" stroke-width="2.2" opacity=".75"/>
+    </g>
+
+    <!-- Rear Tires (wide slicks) -->
+    <rect x="-158" y="-78" width="66" height="36" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+    <rect x="-158" y="42" width="66" height="36" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+    <rect x="-150" y="-72" width="50" height="4" rx="2" fill="#22d3ee" opacity=".8"/>
+    <rect x="-150" y="68" width="50" height="4" rx="2" fill="#22d3ee" opacity=".8"/>
+
+    <!-- Front Tires -->
+    <rect x="82" y="-74" width="58" height="32" rx="9" fill="#0f172a" stroke="#60a5fa" stroke-width="1.8"/>
+    <rect x="82" y="42" width="58" height="32" rx="9" fill="#0f172a" stroke="#60a5fa" stroke-width="1.8"/>
+    <rect x="88" y="-68" width="46" height="3.5" rx="2" fill="#60a5fa" opacity=".85"/>
+    <rect x="88" y="64.5" width="46" height="3.5" rx="2" fill="#60a5fa" opacity=".85"/>
+
+    <!-- Suspension wishbones -->
+    <g stroke="#cbd5e1" stroke-width="2.4">
+      <line x1="106" y1="-42" x2="128" y2="-10"/><line x1="118" y1="-42" x2="94" y2="-12"/>
+      <line x1="106" y1="42" x2="128" y2="10"/><line x1="118" y1="42" x2="94" y2="12"/>
+      <line x1="-118" y1="-42" x2="-92" y2="-16"/><line x1="-118" y1="42" x2="-92" y2="16"/>
+    </g>
+
+    <!-- Rear DRS Wing (left / rear) -->
+    <rect x="-196" y="-56" width="26" height="112" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2"/>
+    <line x1="-183" y1="-50" x2="-183" y2="50" stroke="#22d3ee" stroke-width="3" opacity=".9"/>
+
+    <!-- Underfloor / Venturi Tunnels -->
+    <path d="M-162 -40 L48 -46 L72 -18 L72 18 L48 46 L-162 40 Z" fill="#091022" stroke="#2563eb" stroke-width="1.6"/>
+
+    <!-- Sculpted Sidepods & Tapered Nose Cone (pointing right) -->
+    <path d="M-162 -18 C-115 -34 -35 -42 32 -28 L104 -13 L218 -5 L218 5 L104 13 L32 28 C-35 42 -115 34 -162 18 Z" fill="url(#carBody)" stroke="#60a5fa" stroke-width="2"/>
+    <path d="M-136 -12 C-60 -24 30 -20 170 -3" fill="none" stroke="#22d3ee" stroke-width="2.5" opacity=".92"/>
+    <path d="M-136 12 C-60 24 30 20 170 3" fill="none" stroke="#22d3ee" stroke-width="2.5" opacity=".92"/>
+
+    <!-- Multi-element Front Wing (right / nose tip) -->
+    <path d="M174 -72 L208 -64 L224 0 L208 64 L174 72 L166 44 L192 0 L166 -44 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M180 -62 L204 -54 M180 62 L204 54" stroke="#22d3ee" stroke-width="2.5"/>
+
+    <!-- Cockpit, Driver Helmet & Halo -->
+    <ellipse cx="-16" cy="0" rx="34" ry="15" fill="#020617" stroke="#38bdf8" stroke-width="1.6"/>
+    <circle cx="-22" cy="0" r="10.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6"/>
+    <path d="M22 0 L-20 -14 C-38 -16 -48 -10 -50 0 C-48 10 -38 16 -20 14 L22 0" fill="none" stroke="#f1f5f9" stroke-width="3.6"/>
+  </g>
+</svg>

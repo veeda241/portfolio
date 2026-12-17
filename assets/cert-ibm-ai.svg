@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08162c"/>
+      <stop offset="100%" stop-color="#0f3c73"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="44%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="ibm-stripes-ai">
+      <rect x="-150" y="-70" width="300" height="140" fill="black"/>
+      <rect x="-150" y="-52" width="300" height="8" fill="white"/>
+      <rect x="-150" y="-38" width="300" height="8" fill="white"/>
+      <rect x="-150" y="-24" width="300" height="8" fill="white"/>
+      <rect x="-150" y="-10" width="300" height="8" fill="white"/>
+      <rect x="-150" y="4" width="300" height="8" fill="white"/>
+      <rect x="-150" y="18" width="300" height="8" fill="white"/>
+      <rect x="-150" y="32" width="300" height="8" fill="white"/>
+      <rect x="-150" y="46" width="300" height="8" fill="white"/>
+    </mask>
+  </defs>
+  <rect width="600" height="760" fill="url(#bg)"/>
+  <rect width="600" height="760" fill="url(#glow)"/>
+  <g transform="translate(300 290)">
+    <circle r="126" fill="rgba(255,255,255,0.04)" stroke="rgba(125,211,252,0.24)" stroke-width="1.5"/>
+    <text x="0" y="32" fill="#7dd3fc" font-family="Arial Black,Impact,system-ui,sans-serif" font-size="108" font-weight="900" text-anchor="middle" letter-spacing="6" mask="url(#ibm-stripes-ai)">IBM</text>
+    <g transform="translate(0 92)">
+      <rect x="-98" y="-16" width="196" height="32" rx="16" fill="rgba(56,189,248,0.16)" stroke="rgba(125,211,252,0.45)"/>
+      <text x="0" y="5" fill="#bae6fd" font-family="ui-monospace,monospace" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="2">AI SKILLSBUILD</text>
+    </g>
+  </g>
+</svg>
