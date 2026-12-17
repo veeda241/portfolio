@@ -2,9 +2,21 @@
 <style>
 *{box-sizing:border-box}body{background:#0c151b;color:#f3f5ef;font:17px/1.55 system-ui;margin:auto;width:min(90%,1000px);padding:4vh 0}nav,a{display:flex;justify-content:space-between;align-items:center}a{color:#88ebcb;text-decoration:none}nav,small,h2{font:600 14px monospace;letter-spacing:.08em}nav{border-bottom:1px solid #34444d;padding-bottom:22px}header{padding:7vh 0}h1{font-size:clamp(36px,7.8vw,86px);line-height:1.05;letter-spacing:-.065em;margin:15px 0 24px}small,h2{color:#88ebcb}p{max-width:640px;color:#bacbd2;margin:0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}section a{display:block;padding:23px;border-radius:14px;background:#14232d;border:1px solid #30434e}a:hover,a:focus{color:white;border-color:#88ebcb}h3{color:white;font-size:23px;margin:26px 0 8px}section p{font-size:16px}h2{margin-bottom:20px}footer{padding:32px 0;font-size:14px;color:#bacbd2}
 article{background:#14232d;border:1px solid #30434e;border-radius:14px;padding:24px}section{grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr))}article a{padding:0;border:0;margin-top:18px}h2{margin-top:48px}header{padding-bottom:0}aside{border-top:1px solid #34444d;padding:18px 0}aside h3{margin:5px 0;font-size:20px}aside p{max-width:800px}strong{color:#fff}nav{gap:16px}nav a:first-of-type{margin-left:auto}h1{font-size:clamp(58px,9vw,98px)}article h3{margin-top:14px}article p+p{margin-top:12px}header p{max-width:730px}
-</style>
+
+#sky{position:absolute;inset:0 0 auto;height:460px;opacity:.28;pointer-events:none;z-index:-1}
+header{display:grid;grid-template-columns:1fr 29%;gap:6%;align-items:center;padding-top:48px}
+figure{margin:0;aspect-ratio:4/5;border-radius:45% 45% 18px 18px;overflow:hidden;border:2px solid #83dfc2;box-shadow:0 14px 60px #24c09924}
+img{width:100%;height:100%;object-fit:cover;transform:scale(1.57);transform-origin:46% 33%}
+.boot{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 42%,#154747,#07131b 62%);display:flex;align-items:center;justify-content:center;flex-direction:column;animation:leave .25s 1.48s forwards}
+.nova{font:800 clamp(55px,14vw,150px)/1 system-ui;letter-spacing:.14em;padding-left:.14em;margin:20px 0}
+.track{height:2px;width:min(65vw,360px);background:#345054;margin-bottom:20px}
+.track:before{content:'';display:block;height:100%;background:#83ffdc;transform-origin:left;animation:progress 1.4s ease-out;box-shadow:0 0 14px cyan}
+button{background:transparent;color:white;border:1px solid #578284;border-radius:30px;padding:12px 22px;cursor:pointer;margin-top:38px}
+@keyframes progress{from{transform:scaleX(0)}}@keyframes leave{to{opacity:0;visibility:hidden}}
+@media(max-width:680px){header{display:flex;flex-direction:column-reverse;align-items:start;gap:24px;padding-top:28px}figure{width:148px;aspect-ratio:1;border-radius:50%}h1{margin:10px 0}small{font-size:12px}}
+</style><link rel="stylesheet" href="./nova.css"><script defer src="./nova.js"></script><body><div id="sky" aria-hidden="true"></div><div id="intro"></div>
 <nav>VS / AI<a href="https://linkedin.com/in/vyas-s-veeda">LinkedIn ↗</a><a href="https://github.com/veeda241">GitHub ↗</a></nav>
-<header><small>AI &amp; MACHINE LEARNING &nbsp; / &nbsp; CHENNAI, INDIA</small><h1>Vyas S</h1><p>I build models that interpret speech, text and video, and test how well they work on new data. I’m a third-year B.Tech student seeking an AI or machine learning research internship, with a particular interest in financial applications.</p></header>
+<header><div><small>AI &amp; MACHINE LEARNING &nbsp; / &nbsp; CHENNAI, INDIA</small><h1>Vyas S</h1><p>I build models that interpret speech, text and video, and test how well they work on new data. I’m a third-year B.Tech student seeking an AI or machine learning research internship, with a particular interest in financial applications.</p></div><figure><img src="./vyas.jpg" alt="Vyas S" fetchpriority="high"></figure></header>
 <main><h2>SELECTED PROJECTS</h2><section>
 <article><small>01 / CATBOOST · FASTAPI</small><h3>Tessellate AI</h3><p>Should an F1 driver pit or stay out? I score the same race twice, changing only the pit decision, to compare projected finishes.</p><p>On held-out circuits, the model reduced RMSE from 2.46 to <strong>2.02</strong>, an 18% improvement over the baseline. Predictions take 5–15 ms.</p><a href="https://github.com/veeda241/Tessellate-AI">View code ↗</a></article>
 <article><small>02 / PYTORCH · HUGGING FACE</small><h3>Emotion-aware dialogue</h3><p>I’m designing a network that combines emotion signals from text, speech and video to guide an agent’s responses.</p><p>My speech model achieved <strong>92.7% test accuracy</strong> across six RAVDESS classes. My RoBERTa text model scored <strong>0.44 macro-F1</strong> across 28 GoEmotions labels.</p></article>
@@ -17,4 +29,4 @@ article{background:#14232d;border:1px solid #30434e;border-radius:14px;padding:2
 <h2>TECHNICAL SKILLS</h2><aside><p><strong>Modeling</strong> · Python, PyTorch, TensorFlow, scikit-learn, CatBoost, Transformers<br><strong>Agents and retrieval</strong> · LangChain, LlamaIndex, RAG, FAISS, Pinecone, ChromaDB<br><strong>Engineering</strong> · SQL, TypeScript, JavaScript, FastAPI, PostgreSQL, GitHub Actions</p></aside>
 <h2>EDUCATION &amp; COMMUNITY</h2><aside><small>2024 – 2028</small><h3>St. Joseph’s College of Engineering, Chennai</h3><p>B.Tech in Artificial Intelligence and Machine Learning · CGPA 7.71/10</p></aside>
 <aside><h3>Community Lead · CodeHack Pirates</h3><p>I organize workshops and hackathons, participate in GDG Chennai and GDG on Campus SJCE, and write technical articles on Medium and LinkedIn.</p></aside></main>
-<footer><a href="https://linkedin.com/in/vyas-s-veeda">Connect on LinkedIn ↗</a></footer></html>
+<footer><a href="https://linkedin.com/in/vyas-s-veeda">Connect on LinkedIn ↗</a></footer></body></html>
