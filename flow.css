@@ -1,0 +1,16 @@
+/* A compositor-only layer keeps the background active without WebGL. */
+.panel:not(#home){position:relative;isolation:isolate;overflow:clip}
+.panel:not(#home)::before,#home .layers::before,body:has(.deck)::before{
+ content:"";position:absolute;inset:-28%;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 28% 52% at 36% 45%,#5647f6,transparent 78%),radial-gradient(ellipse 24% 40% at 69% 54%,#16aecb,transparent 78%);
+ opacity:.16;animation:flowing-light 12s ease-in-out infinite alternate
+}
+#home .layers{isolation:isolate}
+#home .layers::before{z-index:1;opacity:.52;mix-blend-mode:screen;animation-duration:7s}
+#home .layers .shape-grid{z-index:2}
+#home .layers::after{content:"";position:absolute;inset:-35%;pointer-events:none;background:repeating-radial-gradient(ellipse 52% 40% at 40% 84%,transparent 0 18px,#abaaff48 19px,transparent 20px 27px);mask-image:linear-gradient(90deg,transparent,#000 52%,transparent);animation:veil-sweep 10s ease-in-out infinite alternate;z-index:1}
+body:has(.deck)::before{position:fixed}
+[data-mode=light] #home .layers::before{mix-blend-mode:multiply;opacity:.27}
+@keyframes flowing-light{from{transform:translate3d(-17%,9%,0) rotate(-14deg)}to{transform:translate3d(16%,-10%,0) rotate(18deg)}}
+@keyframes veil-sweep{from{transform:translate3d(-8%,8%,0) rotate(-12deg)}to{transform:translate3d(14%,-12%,0) rotate(14deg)}}
+@media(prefers-reduced-motion:reduce){.panel:not(#home)::before,#home .layers::before,#home .layers::after,body:has(.deck)::before{animation:none;opacity:.18}}
