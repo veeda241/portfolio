@@ -6,6 +6,7 @@ import BlurText from './BlurText'
 import '@fontsource/poppins/latin-500.css'
 import '@fontsource/poppins/latin-700.css'
 import './orbit.css'
+import {showCase} from './cases'
 import MagicBento from './MagicBento'
 import TechText from './TechText'
 import GradientText from './GradientText'
@@ -91,20 +92,13 @@ dialog.className='study'
 document.body.append(dialog)
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 const cards=[...grid.querySelectorAll('article')]
-const summaries=['18% lower RMSE than the baseline on held-out circuits.','92.7% accuracy on six speech emotion classes.','Three signals for a session-level report.','Live proctoring with face, gaze and device detection.']
+const summaries=['Compare pit strategies across five tyre ages in a simulated race.','92.7% accuracy on six speech emotion classes.','Three signals for a session-level report.','Live proctoring with face, gaze and device detection.']
 const items=cards.map((card,i)=>{
  const title=card.querySelector('h3').textContent
  const label=card.querySelector('small').textContent
  const visual=card.querySelector('svg').outerHTML
  return {title,colSpan:i===0||i===3?2:1,content:<><small>{label}</small><div className={'drawing d'+i} dangerouslySetInnerHTML={{__html:visual}}/><div className="projectName">{title} ↗</div><div className="summary">{summaries[i]}</div></>,onClick:()=>{
-  const copy=card.cloneNode(true)
-  copy.querySelector('svg').remove()
-  const details=copy.querySelector('details')
-  if(details)details.open=true
-  const close=document.createElement('button')
-  close.textContent='Close ×';close.onclick=()=>dialog.close()
-  copy.prepend(close)
-  dialog.replaceChildren(copy);dialog.setAttribute('aria-label',title);dialog.showModal()
+  showCase(dialog,i)
  }}
 })
 grid.replaceChildren()
