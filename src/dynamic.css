@@ -1,0 +1,52 @@
+body{isolation:isolate}
+canvas.waveSurface{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1}
+#home{background:transparent}
+#home .layers{opacity:.66}
+#home .layers::after{display:none}
+#home .layers .dark-veil-container{opacity:.45!important}
+body #projects,body #experience,body #education,body #certifications,body #contact,body #skills,body #about,body #community{background:color-mix(in srgb,var(--bg) 74%,transparent)}
+#home .lead{background:radial-gradient(ellipse at 30% 52%,var(--bg),transparent 72%)}
+#menus{height:78px;position:relative;z-index:50}
+#menus nav.bubble-menu{top:0;padding:12px var(--pad);background:transparent;border:none;min-height:70px}
+#menus .bubble a{color:#11152b;font-size:20px;font-weight:700;padding:0}
+#menus .theme{position:fixed;right:calc(var(--pad) + 60px);top:14px;color:var(--ink);background:var(--bg);border-color:var(--line);padding:0;width:44px;height:44px;z-index:105}
+#menus .menu-btn{display:flex;margin:0;padding:0}
+#menus .bubble-menu-items{background:color-mix(in srgb,var(--bg) 94%,transparent);overflow:auto;padding:85px 5vw 24px}
+#menus .pill-list{display:grid;grid-template-columns:repeat(3,1fr);width:min(950px,90vw);margin:auto;gap:14px}
+#menus .pill-col{padding:0;margin:0;border:none}
+#menus .pill-link{min-height:clamp(62px,14vh,125px);height:auto;font-size:clamp(20px,2.5vw,36px);padding:14px}
+body:has(.bubble-menu-items) #connections{visibility:hidden}
+body:has(.boot) #menus,body:has(.boot) #connections{visibility:hidden}
+#home .cta button.specular-button,.feature .specular-button{position:relative;inset:auto;color:white;background:#453eba!important;padding:16px 24px;font-size:15px;box-shadow:inset 0 0 0 1px #b5c3ff;overflow:hidden}
+#home .cta button.specular-button canvas,.feature button canvas{inset:-24px;mask-image:none;z-index:1}
+.specular-button:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55,transparent 70%);animation:glint 3s infinite}
+@keyframes glint{0%,12%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+.featured{background:var(--panel);border-bottom:1px solid var(--line);padding:24px var(--pad)}
+.feature,.dots{display:flex;align-items:center;gap:20px}
+.feature small{color:var(--accent)}
+.featureTitle{color:var(--ink);text-align:left;font-size:clamp(16px,2vw,25px);padding:0;border:none;animation:slideUp .5s both;margin-right:auto}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}}
+.dots{gap:0}.dots button{border:none;padding:10px 5px}
+.dots button:after{content:"";display:block;width:9px;height:9px;border-radius:9px;background:#8890ab}
+.dots button[aria-pressed=true]:after{width:28px;background:var(--accent)}
+#contact h2{height:clamp(240px,32vh,340px);margin:0}
+#contact canvas{position:absolute;z-index:1}
+#skills>div.highlights{margin:56px auto 0;display:block;height:245px}
+.highlights p{margin:auto}
+.drawing.d0 path:last-child{animation:drive 1s linear infinite}
+@keyframes drive{to{stroke-dashoffset:-44}}
+.d1 path{transform-origin:center;animation:sound .78s ease-in-out infinite alternate}
+.d1 path:nth-child(3n){animation-delay:-.4s}.d1 path:nth-child(5n){animation-delay:-.7s}
+@keyframes sound{to{transform:scaleY(.35)}}
+.d2 svg{animation:turn 14s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.d3 circle{animation:scan 3s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+@media(max-width:850px){
+#menus .pill-list{grid-template-columns:1fr 1fr;gap:10px}
+#menus .pill-link{min-height:62px;font-size:17px;padding:8px}
+#menus .pill-col:last-child{grid-column:1/-1}
+.feature{display:grid;grid-template-columns:1fr auto;gap:10px}.featureTitle{grid-column:1/-1;grid-row:2}.dots{justify-self:end}.feature .specular-button{display:none}
+#home .cta button.specular-button{padding:14px 16px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.specular-button:before{animation:none}}

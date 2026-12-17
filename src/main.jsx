@@ -16,6 +16,7 @@ import GradientText from './GradientText'
 import DarkVeil from './DarkVeil'
 import ShapeGrid from './ShapeGrid'
 import './studio.css'
+import {Navigation,Action,Spotlight,Highlights,Contact,waves} from './dynamic'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const $=s=>document.querySelector(s)
 const intro=createRoot($('#intro'))
@@ -57,11 +58,7 @@ experience.append(...rows.slice(0,3));edu.append(rows[4]);community.append(rows[
 cert.innerHTML+='<ul>'+['Google Cloud · Vertex AI Prompt Design','IBM · Deep Learning with TensorFlow','IBM · AI Fundamentals','MongoDB · AI-Powered Search with Vector Search','Tata · GenAI Data Analytics Simulation (Forage)','Infosys Springboard · Data Science Foundation','Outskill · Generative AI Mastermind'].map(t=>'<li>'+t+'</li>').join('')+'</ul>'
 projects.append($('section'));contact.append(footer);footer.append(socials[1].cloneNode(true))
 main.remove()
-function Menu(){
- const [active,set]=useState('home'),[open,toggle]=useState(false)
- useEffect(()=>{const check=()=>set(order.filter(b=>b.getBoundingClientRect().top<=innerHeight*.4).at(-1)?.id||'home');check();addEventListener('scroll',check)},[])
- return <><a href="#home" onClick={()=>toggle(false)}><b>V</b> Vyas S.</a><button aria-expanded={open} onClick={()=>toggle(!open)}>☰ Menu</button><div className={open?'open':''}>{[0,7,2,3,1,8].map(i=><a key={i} href={'#'+blocks[i].id} aria-current={active===blocks[i].id?'location':undefined} onClick={()=>toggle(false)}>{names[i]}</a>)}<a href="./blog/">Blog</a></div><Theme/></>
-}
+function Menu(){return <><Navigation/><Theme/></>}
 
 const data=[['ML','Machine learning','PyTorch, TensorFlow, Keras, CatBoost, scikit-learn'],['AI','Language models','Hugging Face, LangChain, LlamaIndex, Gemini'],['Py','Programming','Python, SQL, TypeScript, JavaScript'],['CV','Computer vision','YOLOv8, MediaPipe, Vision Transformers'],['DB','Retrieval','FAISS, ChromaDB, Pinecone, MongoDB Vector Search'],['API','Deployment','FastAPI, Flask, Node.js, Docker, GitHub Actions'],['F1','Evaluation','Grouped cross-validation, macro-F1, RMSE, MAE']]
 function Skills(){
@@ -72,7 +69,7 @@ const holder=document.createElement('div');skills.append(holder);createRoot(hold
 
 home.insertAdjacentElement('afterend',projects)
 const order=[home,projects,skills,experience,about,edu,community,cert,contact]
-order.forEach(el=>document.body.append(el));createRoot(nav).render(<Menu/>)
+order.forEach(el=>document.body.append(el));const menuMount=document.createElement('div');menuMount.id='menus';nav.replaceWith(menuMount);createRoot(menuMount).render(<Menu/>)
 const lead=home.querySelector('div')
 lead.className='lead'
 lead.querySelector('h1').innerHTML='I’m <span id="name">Vyas</span><span>.</span>'
@@ -111,6 +108,12 @@ const items=cards.map((card,i)=>{
 })
 grid.replaceChildren()
 const bento=createRoot(grid)
+waves()
+const action=document.createElement('div');lead.querySelector('.cta a').replaceWith(action)
+createRoot(action).render(<Action onClick={()=>location.hash='projects'}>Explore work ↓</Action>)
+const featured=document.createElement('div');featured.className='featured';home.after(featured);createRoot(featured).render(<Spotlight items={items}/>)
+if(!reduced){const highlight=document.createElement('div');highlight.className='highlights';skills.append(highlight);createRoot(highlight).render(<Highlights/>)}
+const contactRoot=createRoot(contact.querySelector('h2'))
 const canvas=home.querySelector('canvas'),ctx=canvas.getContext('2d')
 let x=.65,y=.58,tx=x,ty=y,t=0,playing=!reduced,last=0,visible=true
 const layer=document.createElement('div')
@@ -129,6 +132,7 @@ const backdrop=createRoot(layer)
 function layers(){
  const light=document.documentElement.dataset.mode==='light'
  const colors=light?['#153bb8','#8121ad','#126080']:['#75eaff','#aea3ff','#ffaae7']
+ contactRoot.render(reduced?'Let’s talk.':<Contact light={light}/>)
  bento.render(<MagicBento items={items} columns={innerWidth<980?1:3} rowHeight={340} gap={18} theme={light?'light':'dark'} enableTilt={!reduced} enableStars={!reduced} particleCount={9} disableAnimations={reduced} textAutoHide={false}/>)
  const tech={fontFamily:'Poppins',fontWeight:700,color:light?'#10142e':'#fafaff',accentColor:light?'#583cb3':'#a8baff',labels:false,selection:false,draggable:false,speed:.65,strokeWidth:1,specks:5}
  roleRoot.render(playing?<TechText {...tech} text={profession} fontSize={26} align={innerWidth<=850?'center':'left'} reach={90}/>:profession)
