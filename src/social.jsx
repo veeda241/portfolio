@@ -1,11 +1,13 @@
 import {createRoot} from 'react-dom/client'
 import {useState} from 'react'
 import Dock from './Dock'
-import {FaLinkedin,FaGithub,FaMedium,FaBlogger,FaInstagram,FaXTwitter} from 'react-icons/fa6'
+import {FaStackOverflow,FaDev,FaLinkedin,FaGithub,FaMedium,FaBlogger,FaInstagram,FaXTwitter} from 'react-icons/fa6'
 import './social.css'
 const links=[
  ['LinkedIn',FaLinkedin,'https://www.linkedin.com/in/vyas-s-veeda/'],
  ['GitHub',FaGithub,'https://github.com/veeda241'],
+ ['Stack Overflow',FaStackOverflow,'https://stackoverflow.com/users/31174172/vyas-senthilkumar'],
+ ['DEV',FaDev,'https://dev.to/vyas_senthilkumar_63e85cd'],
  ['Medium',FaMedium,'https://medium.com/@vyas.sk17'],
  ['Blogger',FaBlogger,'https://techlearning17.blogspot.com/'],
  ['Instagram',FaInstagram,'https://www.instagram.com/veeda_241/'],
