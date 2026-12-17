@@ -6,6 +6,7 @@ import BlurText from './BlurText'
 import '@fontsource/poppins/latin-500.css'
 import '@fontsource/poppins/latin-700.css'
 import './orbit.css'
+import TechText from './TechText'
 import GradientText from './GradientText'
 import DarkVeil from './DarkVeil'
 import ShapeGrid from './ShapeGrid'
@@ -18,9 +19,7 @@ function Boot(){
  useEffect(()=>{const timer=setTimeout(()=>set(false),3000);return ()=>clearTimeout(timer)},[])
  return show?<div className="boot"><small> SYSTEM INITIATION </small>{reduced?<div className="nova">NOVA</div>:<BlurText className="nova" text="NOVA" animateBy="letters" delay={110}/>}<div className="track"/><small>Initializing portfolio…</small><button autoFocus onClick={()=>set(false)}>Skip intro →</button></div>:createPortal(reduced?"Hello, you!":<SplitText text="Hello, you!" delay={100} duration={0.6} tag="span" trigger="load"/>,document.getElementById("welcome"))
 }
-let count=0
-function replay(){intro.render(<Boot key={++count}/>)}
-replay()
+intro.render(<Boot/>)
 const header=$('header'),main=$('main'),nav=$('nav'),footer=$('footer')
 const socials=[...nav.querySelectorAll('a')]
 try{document.documentElement.dataset.mode=localStorage.getItem('portfolio-mode')||'dark'}catch{}
@@ -37,8 +36,8 @@ const blocks=names.map((name,i)=>{
  return el
 })
 const [home,about,skills,experience,edu,community,cert,projects,contact]=blocks
-home.innerHTML='<canvas aria-hidden="true"></canvas><div><div id="welcome"></div><h1>Vyas S</h1><p>AI Engineer | Machine Learning Research | Multimodal AI</p></div><button id="pause">Ⅱ Pause motion</button><button id="replay">↻ Replay intro</button>'
-$('#replay').onclick=replay
+home.innerHTML='<canvas aria-hidden="true"></canvas><div><div id="welcome"></div><h1>Vyas S</h1><p>AI Engineer | Machine Learning Research | Multimodal AI</p></div>'
+
 about.append(header)
 $('header small').remove()
 $('header h1').outerHTML='<h3>Vyas Senthilkumar</h3>'
@@ -89,17 +88,30 @@ const canvas=home.querySelector('canvas'),ctx=canvas.getContext('2d')
 let x=.65,y=.58,tx=x,ty=y,t=0,playing=!reduced,last=0,visible=true
 const layer=document.createElement('div')
 layer.className='layers';home.prepend(layer)
+const role=lead.querySelector('strong')
+const profession=role.textContent
+role.nextSibling.remove()
+role.remove()
+const roleHost=document.createElement('div')
+roleHost.className='profession'
+lead.querySelector('p').before(roleHost)
+const roleRoot=createRoot(roleHost)
+const workRoot=createRoot(projects.querySelector('h2'))
 const titleRoot=createRoot($("#name"))
 const backdrop=createRoot(layer)
 function layers(){
  const light=document.documentElement.dataset.mode==='light'
  const colors=light?['#153bb8','#8121ad','#126080']:['#75eaff','#aea3ff','#ffaae7']
+ const tech={fontFamily:'Poppins',fontWeight:700,color:light?'#10142e':'#fafaff',accentColor:light?'#583cb3':'#a8baff',labels:false,selection:false,draggable:false,speed:.65,strokeWidth:1,specks:5}
+ roleRoot.render(playing?<TechText {...tech} text={profession} fontSize={26} align={innerWidth<=850?'center':'left'} reach={90}/>:profession)
+ workRoot.render(playing?<TechText {...tech} text="Selected work" align="left" fontSize={58}/>: 'Selected work')
  titleRoot.render(playing?<GradientText colors={colors} animationSpeed={5} followPointer>Vyas</GradientText>:<span style={{backgroundImage:'linear-gradient(90deg,'+colors.join(',')+')',backgroundClip:'text',color:'transparent'}}>Vyas</span>)
  backdrop.render(<>
  <DarkVeil color="#6543ff" paused={!playing} speed={.62} flow={1.2} mouseInteraction={playing} lightMode={light} intro={!reduced} brightness={1.4} quality={.45} />
  <ShapeGrid opacity={.23} shape="square" direction="diagonal" cellSize={48} lineColor={light?'#4754a4':'#abc2ff'} hoverColor="#ffffff" hoverFillColor="#a5b7ff" fillOpacity={.22} speed={.18} paused={!playing} intro={!reduced} fade={.2}/>
  </>)
 }
+matchMedia('(max-width:850px)').addEventListener('change',layers)
 layers()
 function draw(){
  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2)
@@ -136,11 +148,8 @@ function tick(now){
 }
 home.onpointermove=e=>{const r=home.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height}
 home.onpointerleave=()=>{tx=.65;ty=.58}
-const pause=$('#pause')
-function label(){pause.textContent=playing?'Ⅱ Pause motion':'▷ Play motion'}
-pause.onclick=()=>{playing=!playing;layers();label();if(playing)requestAnimationFrame(tick)}
 new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(!was&&visible)requestAnimationFrame(tick)}).observe(home)
-addEventListener('resize',draw);label();draw();requestAnimationFrame(tick)
+addEventListener('resize',draw);draw();requestAnimationFrame(tick)
 if(location.hash==='#about')about.scrollIntoView();
 if(blocks.some(b=>'#'+b.id===location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
 

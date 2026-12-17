@@ -84,3 +84,8 @@ nav button:hover,#home button:hover{background:var(--solid)!important;color:var(
 .portrait div{mask-image:linear-gradient(90deg,transparent 1%,black 28%,black 66%,transparent 97%)}
 
 #home #name,#home #name *{text-shadow:none}#name .gradient-text__content{padding:0 .09em .09em 0;margin:0 -.09em -.09em 0} #home .gradient-text{vertical-align:top}
+
+#home .lead{width:100%}.profession{height:54px;font-size:clamp(16px,1.9vw,26px);font-weight:700}#projects h2{height:96px;margin-bottom:22px}.profession .tech-text,#projects h2 .tech-text{width:110%;margin-left:-5%}#home .tech-text canvas{position:static;mask-image:none;z-index:auto}#projects h2{max-width:580px}@media(max-width:850px){#projects h2{height:72px}.profession{height:50px}}
+#home .lead{min-width:0}#home .profession .tech-text{min-width:0}@media(max-width:850px){#home{grid-template-columns:minmax(0,1fr)}#home .profession .tech-text{width:100%;margin:0}}
+
+@media(max-width:850px){#home{padding-bottom:40px}}
