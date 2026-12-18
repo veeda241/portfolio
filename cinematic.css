@@ -55,3 +55,18 @@ body:has(.layout) canvas{display:none}
 .layout .scroll-stack__slot:nth-child(even) .blog-card{background:linear-gradient(135deg,#472022,#160d10)!important}
 .layout .blog-card__top,.layout .stack-hint,.layout .copy footer a{color:#ffdb9c}
 .layout .stack-hint__dot{background:#ffbd68;box-shadow:0 0 14px #ff9034}
+
+body #blog{display:block;background:var(--panel);height:auto;min-height:0;padding:100px 6vw;scroll-margin-top:0}
+#blog h2{text-align:center}
+#blog>div{max-width:1220px;margin:40px auto 0}
+#blog .writing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+#blog .writing-grid a{display:flex;flex-direction:column;align-items:flex-start;gap:13px;padding:28px;border-radius:18px;border:1px solid #ffdc923b;background:linear-gradient(135deg,#681118,#210b10);color:#fff8ea;text-decoration:none;text-align:left}
+#blog .writing-grid a:first-child{background:linear-gradient(135deg,#c62322,#640912)}
+#blog .writing-grid a:is(:hover,:focus-visible){outline:2px solid #ffbf64;outline-offset:2px}
+#blog small,#blog b{font:700 13px monospace;color:#ffdc99;letter-spacing:.08em;text-transform:uppercase}
+#blog strong{font:400 29px/1.2 Anton}
+#blog span{font:400 16px/1.5 system-ui;color:#ffebdf}
+#blog b{margin-top:auto;padding-top:14px}
+#blog .writing-links{display:flex;justify-content:center;gap:30px;margin-top:32px;color:var(--ink)}
+#blog .writing-links a{color:inherit}
+@media(min-width:1150px){#blog .writing-grid a:first-child{grid-column:span 2}}
