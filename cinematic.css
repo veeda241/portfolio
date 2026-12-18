@@ -70,3 +70,17 @@ body #blog{display:block;background:var(--panel);height:auto;min-height:0;paddin
 #blog .writing-links{display:flex;justify-content:center;gap:30px;margin-top:32px;color:var(--ink)}
 #blog .writing-links a{color:inherit}
 @media(min-width:1150px){#blog .writing-grid a:first-child{grid-column:span 2}}
+
+#skills .hex{--tile:clamp(76px,min(26vw,15vh),124px);display:grid;gap:0}
+#skills .hex>div{margin:0;gap:10px}
+#skills .hex>div+div{margin-top:calc(8px - var(--tile)*.28)}
+#skills .hex button.hex-btn{position:relative;isolation:isolate;width:var(--tile);transform:none;filter:none;cursor:pointer;background:color-mix(in srgb,var(--accent) 55%,var(--panel));color:var(--accent);gap:7px}
+#skills .hex button.hex-btn:before{content:'';position:absolute;inset:1.6px;clip-path:inherit;z-index:-1;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 13%,var(--panel)),var(--panel))}
+#skills .hex button:is(:hover,:focus-visible){background:var(--solid);color:var(--ink)}
+#skills .hex button:is(:hover,:focus-visible):before{inset:3px;background:color-mix(in srgb,var(--accent) 20%,var(--panel))}
+#skills .hex button[aria-pressed=true]{background:var(--solid);color:var(--dark)}
+#skills .hex button[aria-pressed=true]:before{background:var(--solid)}
+#skills .hex button[aria-pressed=true]:focus-visible:before{background:var(--panel)}
+#skills .hex button[aria-pressed=true]:focus-visible{color:var(--solid)}
+#skills .hex-btn__icon{width:24px;height:24px}
+@media(min-width:900px){#skills .hex{--tile:clamp(88px,9vw,124px)}}
